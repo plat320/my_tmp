@@ -68,6 +68,12 @@
     .card-value.highlight {
       color: var(--accent-1);
     }
+    .card-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
     .chart-box {
       background: #fff;
       border: 1px solid var(--border);
@@ -120,21 +126,24 @@
 <body>
   <div class="header">
     <h1>DSR 40% 주담대 최대 한도 시뮬레이터</h1>
-    <p>소득 및 금리 조건을 슬라이더로 조정해 금리 유형별 최대 한도를 확인하세요.</p>
+    <p>소득 및 금리 조건을 슬라이더로 조정해 금리 유형별 최대 한도와 실제 월 상환액을 확인하세요.</p>
   </div>
 
   <div class="summary-grid">
     <div class="card">
       <div class="card-label">연 원리금 상환 한도 (DSR 40%)</div>
       <div class="card-value" id="sum-annual">4,000 만원</div>
+      <div class="card-sub" id="sub-annual">월 허용 한도 약 333.3 만원</div>
     </div>
     <div class="card">
       <div class="card-label">5년 주기형 최대 한도 (+0.45%p)</div>
       <div class="card-value highlight" id="sum-periodic">59,033 만원</div>
+      <div class="card-sub" id="sub-periodic">실제 월 상환액 약 316.9 만원</div>
     </div>
     <div class="card">
       <div class="card-label">변동형 최대 한도 (+1.50%p)</div>
       <div class="card-value" id="sum-variable">52,737 만원</div>
+      <div class="card-sub" id="sub-variable">실제 월 상환액 약 283.1 만원</div>
     </div>
   </div>
 
@@ -177,7 +186,8 @@
   </div>
 
   <div class="footer-note">
-    * 1금융권 DSR 40%, 수도권 스트레스 금리 1.5%p(5년 주기형 +0.45%p, 5년 혼합형 +0.90%p, 변동형 +1.50%p) 및 원리금균등상환 기준입니다.
+    * 1금융권 DSR 40%, 수도권 스트레스 금리 1.5%p(5년 주기형 +0.45%p, 5년 혼합형 +0.90%p, 변동형 +1.50%p) 및 원리금균등상환 기준입니다.<br/>
+    * 카드 하단의 '실제 월 상환액'은 스트레스 가산금리를 제외한 약정 금리 기준 실제 납부액입니다.
   </div>
 
   <script>
@@ -192,8 +202,20 @@
       return pmt * (1 - Math.pow(1 + r, -n)) / r;
     }
 
+    function calcMonthlyPayment(principal, rate, years) {
+      if (principal <= 0) return 0;
+      const r = rate / 100 / 12;
+      const n = years * 12;
+      if (r <= 0) return principal / n;
+      return principal * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    }
+
     function fmt(num) {
       return Math.round(num).toLocaleString('ko-KR') + ' 만원';
+    }
+
+    function fmtDecimal(num) {
+      return (Math.round(num * 10) / 10).toLocaleString('ko-KR') + ' 만원';
     }
 
     const ctx = document.getElementById('dsrChart').getContext('2d');
@@ -275,9 +297,17 @@
       const periodicSelected = calcLimit(income, existing, rate, 0.45, years);
       const variableSelected = calcLimit(income, existing, rate, 1.50, years);
 
+      const periodicMonthly = calcMonthlyPayment(periodicSelected, rate, years);
+      const variableMonthly = calcMonthlyPayment(variableSelected, rate, years);
+
       document.getElementById('sum-annual').textContent = fmt(availAnnual);
+      document.getElementById('sub-annual').textContent = '월 허용 한도 약 ' + fmtDecimal(availAnnual / 12);
+
       document.getElementById('sum-periodic').textContent = fmt(periodicSelected);
+      document.getElementById('sub-periodic').textContent = '실제 월 상환액 약 ' + fmtDecimal(periodicMonthly);
+
       document.getElementById('sum-variable').textContent = fmt(variableSelected);
+      document.getElementById('sub-variable').textContent = '실제 월 상환액 약 ' + fmtDecimal(variableMonthly);
 
       chart.data.datasets[0].data = terms.map(y => calcLimit(income, existing, rate, 0.45, y));
       chart.data.datasets[1].data = terms.map(y => calcLimit(income, existing, rate, 0.90, y));
