@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSR & LTV 주담대 최종 한도 시뮬레이터</title>
+  <meta name="description" content="연소득(DSR)과 매수 주택 가격(LTV) 중 더 적은 금액으로 최종 대출 한도를 계산합니다." />
+  <meta property="og:title" content="DSR & LTV 주담대 최종 한도 시뮬레이터" />
+  <meta property="og:description" content="연소득(DSR)과 매수 주택 가격(LTV) 중 더 적은 금액으로 최종 대출 한도를 계산합니다." />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html, body {
+        background-color: #191919;
+      }
+    }
+
+    #sim-frame {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: transparent;
+    }
+  </style>
+</head>
+<body>
+  <iframe
+    id="sim-frame"
+    title="DSR & LTV 주담대 최종 한도 시뮬레이터"
+    loading="eager"
+    referrerpolicy="no-referrer"
+  ></iframe>
+
+  <script>
+    (function () {
+      const frame = document.getElementById('sim-frame');
+      const params = new URLSearchParams(window.location.search);
+      params.set('t', String(Date.now()));
+      frame.src = './dsr_simulator.html?' + params.toString();
+    })();
+  </script>
+</body>
+</html>
