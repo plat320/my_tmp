@@ -140,8 +140,23 @@
       justify-content: space-between;
     }
 
-    .card.final-card {
+    .card.selectable {
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card.selectable:hover {
       border-color: var(--accent-1);
+    }
+
+    .card.selectable:focus-visible {
+      outline: 2px solid var(--accent-1);
+      outline-offset: 2px;
+    }
+
+    .card.selected {
+      border-color: var(--accent-1);
+      box-shadow: 0 0 0 1px var(--accent-1);
     }
 
     .card-label {
@@ -170,7 +185,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .card-value.highlight {
+    .card.selected .card-value {
       color: var(--accent-1);
     }
 
@@ -185,13 +200,130 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .chart-box {
-      background: var(--bg);
+    .interest-panel {
+      background: var(--surface);
+      border: 1px solid var(--accent-1);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+    }
+
+    .interest-panel-title {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .interest-panel-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .interest-panel-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .interest-metrics {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .interest-metric {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: right;
+    }
+
+    .interest-metric-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .interest-metric-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .interest-metric-value.interest-total {
+      color: var(--accent-1);
+    }
+
+    .chart-accordion {
+      margin-top: 16px;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 16px;
-      margin-bottom: 18px;
-      height: 290px;
+      overflow: hidden;
+    }
+
+    .chart-toggle-btn {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .chart-toggle-btn:hover {
+      background: var(--bg);
+    }
+
+    .chart-toggle-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .chart-toggle-chevron {
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    .chart-accordion.open .chart-toggle-chevron {
+      transform: rotate(180deg);
+    }
+
+    .chart-panel {
+      display: none;
+      padding: 0 14px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .chart-accordion.open .chart-panel {
+      display: block;
+    }
+
+    .chart-box {
+      padding-top: 14px;
+      height: 280px;
     }
 
     .controls {
@@ -236,6 +368,134 @@
       accent-color: var(--accent-ltv);
     }
 
+    .cash-panel {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .cash-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cash-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .cash-subtitle {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .cash-total-box {
+      text-align: right;
+    }
+
+    .cash-total-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .cash-total-value {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--accent-2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cash-options {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: var(--text-main);
+    }
+
+    .cash-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cash-check input {
+      accent-color: var(--accent-2);
+      cursor: pointer;
+    }
+
+    .cash-input-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .cash-number-input {
+      width: 78px;
+      padding: 4px 7px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--bg);
+      color: var(--text-main);
+      font-size: 12px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cash-number-input:focus {
+      outline: none;
+      border-color: var(--accent-1);
+    }
+
+    .cash-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .cash-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 11px;
+    }
+
+    .cash-item-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .cash-item-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cash-item-sub {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
     .footer-note {
       margin-top: 12px;
       font-size: 11.5px;
@@ -243,13 +503,98 @@
       line-height: 1.55;
     }
 
+    .prepay-panel {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .prepay-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .prepay-controls {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .prepay-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .prepay-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text-main);
+      font-size: 12px;
+    }
+
+    .prepay-select,
+    .prepay-input {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--bg);
+      color: var(--text-main);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .prepay-input {
+      text-align: right;
+    }
+
+    .prepay-select:focus,
+    .prepay-input:focus {
+      outline: none;
+      border-color: var(--accent-1);
+    }
+
+    .prepay-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .prepay-total-value {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--accent-1);
+      font-variant-numeric: tabular-nums;
+    }
+
     @media (max-width: 720px) {
       .summary-grid { grid-template-columns: repeat(2, 1fr); }
+      .interest-metric { text-align: left; }
+      .cash-grid { grid-template-columns: repeat(2, 1fr); }
+      .cash-total-box { text-align: left; }
+      .cash-input-group { margin-left: 0; }
+      .prepay-controls { grid-template-columns: repeat(2, 1fr); }
+      .prepay-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 480px) {
       .summary-grid { grid-template-columns: 1fr; }
       .controls { grid-template-columns: 1fr; }
+      .cash-grid { grid-template-columns: 1fr; }
+      .prepay-controls { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -263,22 +608,22 @@
   </div>
 
   <div class="summary-grid">
-    <div class="card final-card">
+    <div class="card selectable selected" id="card-final" data-plan="final" role="button" tabindex="0" aria-pressed="true">
       <div class="card-label">
         <span>최종 대출 가능 한도</span>
         <span class="badge" id="limit-bottleneck">DSR 제한</span>
       </div>
-      <div class="card-value highlight" id="sum-final">59,033 만원</div>
+      <div class="card-value" id="sum-final">59,033 만원</div>
       <div class="card-sub" id="sub-final">실제 월 상환액 약 316.9 만원</div>
     </div>
 
-    <div class="card">
+    <div class="card selectable" id="card-periodic" data-plan="periodic" role="button" tabindex="0" aria-pressed="false">
       <div class="card-label">5년 주기형 DSR 한도 (+0.45%p)</div>
       <div class="card-value" id="sum-periodic">59,033 만원</div>
       <div class="card-sub" id="sub-periodic">실제 월 상환액 약 316.9 만원</div>
     </div>
 
-    <div class="card">
+    <div class="card selectable" id="card-variable" data-plan="variable" role="button" tabindex="0" aria-pressed="false">
       <div class="card-label">변동형 DSR 한도 (+1.50%p)</div>
       <div class="card-value" id="sum-variable">52,737 만원</div>
       <div class="card-sub" id="sub-variable">실제 월 상환액 약 283.1 만원</div>
@@ -286,13 +631,32 @@
 
     <div class="card">
       <div class="card-label">매매가 대비 LTV 한도</div>
-      <div class="card-value ltv-color" id="sum-ltv">70,000 만원</div>
-      <div class="card-sub" id="sub-ltv">필요 자기자본 약 40,967 만원</div>
+      <div class="card-value ltv-color" id="sum-ltv">56,000 만원</div>
+      <div class="card-sub" id="sub-ltv">필요 자기자본 약 24,000 만원</div>
     </div>
   </div>
 
-  <div class="chart-box">
-    <canvas id="dsrChart"></canvas>
+  <div class="interest-panel" aria-live="polite">
+    <div class="interest-panel-title">
+      <div class="interest-panel-label">
+        <span id="selected-plan-name">최종 대출 가능 한도</span>
+      </div>
+      <div class="interest-panel-meta" id="selected-plan-meta">약정 금리 5.0% · 30년 원리금균등 기준</div>
+    </div>
+    <div class="interest-metrics">
+      <div class="interest-metric">
+        <span class="interest-metric-label">대출 원금</span>
+        <span class="interest-metric-value" id="selected-principal">59,033 만원</span>
+      </div>
+      <div class="interest-metric">
+        <span class="interest-metric-label">총 이자</span>
+        <span class="interest-metric-value interest-total" id="selected-interest">55,052 만원</span>
+      </div>
+      <div class="interest-metric">
+        <span class="interest-metric-label">총 상환액 (원금+이자)</span>
+        <span class="interest-metric-value" id="selected-total">114,085 만원</span>
+      </div>
+    </div>
   </div>
 
   <div class="controls">
@@ -315,9 +679,9 @@
     <div class="control-item">
       <div class="control-header">
         <label for="price">매수 아파트 가격</label>
-        <span class="val ltv" id="val-price">100,000 만원</span>
+        <span class="val ltv" id="val-price">80,000 만원</span>
       </div>
-      <input type="range" class="ltv-slider" id="price" min="20000" max="250000" step="5000" value="100000" />
+      <input type="range" class="ltv-slider" id="price" min="20000" max="250000" step="5000" value="80000" />
     </div>
 
     <div class="control-item">
@@ -345,13 +709,142 @@
     </div>
   </div>
 
+  <div class="cash-panel">
+    <div class="cash-header">
+      <div>
+        <div class="cash-title">부대비용 포함 필요 현금 계산</div>
+        <div class="cash-subtitle" id="cash-subtitle">선택된 한도(최종 대출 가능 한도) · 1주택 유상거래 기준 추정치</div>
+      </div>
+      <div class="cash-total-box">
+        <span class="cash-total-label">총 필요 현금 (자기자본 + 부대비용)</span>
+        <span class="cash-total-value" id="cash-grand-total">44,447 만원</span>
+      </div>
+    </div>
+
+    <div class="cash-options">
+      <label class="cash-check">
+        <input type="checkbox" id="opt-first-time" checked />
+        <span>생애최초 취득세 감면 (최대 200만원, 12억 이하)</span>
+      </label>
+      <div class="cash-input-group">
+        <label for="opt-other-cost">법무사·채권·기타</label>
+        <input type="number" class="cash-number-input" id="opt-other-cost" min="0" max="5000" step="10" value="150" />
+        <span>만원</span>
+      </div>
+    </div>
+
+    <div class="cash-grid">
+      <div class="cash-item">
+        <div class="cash-item-label">순수 주택 자기자본</div>
+        <div class="cash-item-value" id="cash-equity">24,000 만원</div>
+        <div class="cash-item-sub" id="cash-equity-sub">매매가 - 선택 대출금</div>
+      </div>
+      <div class="cash-item">
+        <div class="cash-item-label">취득세 (지방교육세 포함)</div>
+        <div class="cash-item-value" id="cash-acq-tax">2,053 만원</div>
+        <div class="cash-item-sub" id="cash-acq-sub">세율 2.33% · 전용 85㎡ 이하</div>
+      </div>
+      <div class="cash-item">
+        <div class="cash-item-label">중개보수 (부가세 10% 포함)</div>
+        <div class="cash-item-value" id="cash-brokerage">352 만원</div>
+        <div class="cash-item-sub" id="cash-brokerage-sub">상한 요율 0.4% · 부가세 포함</div>
+      </div>
+      <div class="cash-item">
+        <div class="cash-item-label">인지세 + 기타 부대비용</div>
+        <div class="cash-item-value" id="cash-misc">157.5 만원</div>
+        <div class="cash-item-sub" id="cash-misc-sub">인지세 7.5만 + 기타 150만</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="prepay-panel">
+    <div class="prepay-header">
+      <div>
+        <div class="cash-title">중도상환 시뮬레이션</div>
+        <div class="cash-subtitle" id="prepay-subtitle">선택된 한도(최종 대출 가능 한도) · 기간 단축형 기준</div>
+      </div>
+      <div class="cash-total-box">
+        <span class="cash-total-label">절감 총 이자</span>
+        <span class="prepay-total-value" id="prepay-saved-top">0 만원</span>
+      </div>
+    </div>
+
+    <div class="prepay-controls">
+      <div class="prepay-field">
+        <label for="prepay-mode">상환 방식</label>
+        <select class="prepay-select" id="prepay-mode">
+          <option value="annual" selected>매년 추가 상환</option>
+          <option value="once">1회성 일시 상환</option>
+        </select>
+      </div>
+      <div class="prepay-field">
+        <label for="prepay-amount">중도상환 금액</label>
+        <div class="prepay-input-wrap">
+          <input type="number" class="prepay-input" id="prepay-amount" min="0" max="100000" step="100" value="1000" />
+          <span>만원</span>
+        </div>
+      </div>
+      <div class="prepay-field">
+        <label for="prepay-start-year" id="prepay-year-label">시작 시점</label>
+        <div class="prepay-input-wrap">
+          <input type="number" class="prepay-input" id="prepay-start-year" min="1" max="39" step="1" value="1" />
+          <span>년차</span>
+        </div>
+      </div>
+      <div class="prepay-field">
+        <label for="prepay-fee-rate">수수료율 (3년 이내)</label>
+        <div class="prepay-input-wrap">
+          <input type="number" class="prepay-input" id="prepay-fee-rate" min="0" max="3" step="0.1" value="0.0" />
+          <span>%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prepay-grid">
+      <div class="cash-item">
+        <div class="cash-item-label">중도상환 후 총 이자</div>
+        <div class="cash-item-value" id="prepay-new-interest">0 만원</div>
+        <div class="cash-item-sub" id="prepay-interest-sub">기존 총 이자 대비</div>
+      </div>
+      <div class="cash-item">
+        <div class="cash-item-label">단축 대출 기간</div>
+        <div class="cash-item-value" id="prepay-saved-term">0개월 단축</div>
+        <div class="cash-item-sub" id="prepay-term-sub">30년 → 30년</div>
+      </div>
+      <div class="cash-item">
+        <div class="cash-item-label">누적 중도상환액</div>
+        <div class="cash-item-value" id="prepay-total-extra">0 만원</div>
+        <div class="cash-item-sub" id="prepay-fee-sub">중도상환 수수료 없음</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-accordion" id="chart-accordion">
+    <button type="button" class="chart-toggle-btn" id="chart-toggle-btn" aria-expanded="false" aria-controls="chart-panel">
+      <span>만기별 DSR · LTV 한도 그래프</span>
+      <span class="chart-toggle-meta">
+        <span id="chart-toggle-label">펼치기</span>
+        <span class="chart-toggle-chevron" aria-hidden="true">▾</span>
+      </span>
+    </button>
+    <div class="chart-panel" id="chart-panel">
+      <div class="chart-box">
+        <canvas id="dsrChart"></canvas>
+      </div>
+    </div>
+  </div>
+
   <div class="footer-note">
     * 1금융권 DSR 40%, 수도권 스트레스 금리 1.5%p(5년 주기형 +0.45%p, 5년 혼합형 +0.90%p, 변동형 +1.50%p) 및 원리금균등상환 기준입니다.<br/>
-    * 최종 대출 가능 한도는 <b>[5년 주기형 DSR 한도]</b>와 <b>[LTV 한도]</b> 중 더 작은 값으로 결정되며, 실제 월 상환액은 약정 금리 기준입니다.
+    * 최종 대출 가능 한도는 <b>[5년 주기형 DSR 한도]</b>와 <b>[LTV 한도]</b> 중 더 작은 값으로 결정되며, 실제 월 상환액은 약정 금리 기준입니다.<br/>
+    * 부대비용은 1주택 유상거래·일반과세 중개보수 상한요율·인지세(매수인 50%) 기준의 참고용 추정치로 실제와 다를 수 있습니다.<br/>
+    * 중도상환 시뮬레이션은 각 해당 연차 말 일시 상환·기간 단축형·3년 경과 시 수수료 면제 가정의 추정치입니다.
   </div>
 
   <script>
     const terms = [10, 15, 20, 25, 30, 35, 40];
+    let selectedPlan = 'final';
+    const selectableCards = Array.from(document.querySelectorAll('.card.selectable'));
 
     function calcLimit(income, existing, rate, stress, years) {
       const availAnnual = Math.max(0, income * 0.4 - existing);
@@ -481,6 +974,228 @@
       chart.update();
     }
 
+    function calcAcquisitionTax(price, isFirstTime) {
+      let baseRate = 0.03;
+      if (price <= 60000) {
+        baseRate = 0.01;
+      } else if (price <= 90000) {
+        baseRate = ((price / 10000) * 2 / 3 - 3) / 100;
+      }
+      const rawAcqTax = price * baseRate;
+      const discountEligible = isFirstTime && price <= 120000;
+      const discountApplied = discountEligible ? Math.min(200, rawAcqTax) : 0;
+      const acqTax = Math.max(0, rawAcqTax - discountApplied);
+      const localEduTax = acqTax * 0.1;
+      return {
+        baseRate,
+        discountEligible,
+        discountIneligibleBecausePrice: isFirstTime && price > 120000,
+        discountApplied,
+        acqTax,
+        localEduTax,
+        total: acqTax + localEduTax
+      };
+    }
+
+    function calcBrokerageFee(price) {
+      let rate = 0.007;
+      let cap = Infinity;
+      if (price < 5000) {
+        rate = 0.006;
+        cap = 25;
+      } else if (price < 20000) {
+        rate = 0.005;
+        cap = 80;
+      } else if (price < 90000) {
+        rate = 0.004;
+      } else if (price < 120000) {
+        rate = 0.005;
+      } else if (price < 150000) {
+        rate = 0.006;
+      }
+      const base = Math.min(cap, price * rate);
+      return { rate, base, totalWithVat: base * 1.1 };
+    }
+
+    function calcStampTax(loanPrincipal) {
+      if (loanPrincipal <= 5000) return 0;
+      if (loanPrincipal <= 10000) return 3.5;
+      if (loanPrincipal <= 100000) return 7.5;
+      return 17.5;
+    }
+
+    function updateClosingCosts(planLabel, price, loanPrincipal) {
+      const isFirstTime = document.getElementById('opt-first-time').checked;
+      const otherInput = Number(document.getElementById('opt-other-cost').value);
+      const otherCost = Number.isFinite(otherInput) && otherInput >= 0 ? otherInput : 0;
+
+      const equity = Math.max(0, price - loanPrincipal);
+      const acq = calcAcquisitionTax(price, isFirstTime);
+      const brokerage = calcBrokerageFee(price);
+      const stampTax = calcStampTax(loanPrincipal);
+      const miscTotal = stampTax + otherCost;
+      const grandTotal = equity + acq.total + brokerage.totalWithVat + miscTotal;
+
+      document.getElementById('cash-subtitle').textContent =
+        `선택된 한도(${planLabel}) · 1주택 유상거래(전용 85㎡ 이하) 기준 추정치`;
+      document.getElementById('cash-grand-total').textContent = fmt(grandTotal);
+
+      document.getElementById('cash-equity').textContent = fmt(equity);
+      document.getElementById('cash-equity-sub').textContent =
+        `매매가 ${Math.round(price).toLocaleString('ko-KR')}만 - 대출 ${Math.round(loanPrincipal).toLocaleString('ko-KR')}만`;
+
+      document.getElementById('cash-acq-tax').textContent = fmt(acq.total);
+      let acqDesc = `세율 ${(acq.baseRate * 100).toFixed(2)}%`;
+      if (acq.discountApplied > 0) {
+        acqDesc += ` · 감면 -${Math.round(acq.discountApplied).toLocaleString('ko-KR')}만`;
+      } else if (acq.discountIneligibleBecausePrice) {
+        acqDesc += ' · 12억 초과 감면 제외';
+      }
+      document.getElementById('cash-acq-sub').textContent = acqDesc;
+
+      document.getElementById('cash-brokerage').textContent = fmtDecimal(brokerage.totalWithVat);
+      document.getElementById('cash-brokerage-sub').textContent =
+        `상한 요율 ${(brokerage.rate * 100).toFixed(1)}% · 부가세 포함`;
+
+      document.getElementById('cash-misc').textContent = fmtDecimal(miscTotal);
+      document.getElementById('cash-misc-sub').textContent =
+        `인지세 ${(Math.round(stampTax * 10) / 10).toLocaleString('ko-KR')}만 + 기타 ${Math.round(otherCost).toLocaleString('ko-KR')}만`;
+    }
+
+    function formatTermMonths(totalMonths) {
+      const m = Math.max(0, Math.round(totalMonths));
+      const y = Math.floor(m / 12);
+      const rem = m % 12;
+      if (y > 0 && rem > 0) return `${y}년 ${rem}개월`;
+      if (y > 0) return `${y}년`;
+      return `${rem}개월`;
+    }
+
+    function simulatePrepayment(principal, rate, years, mode, prepayAmount, startYear, feeRate) {
+      const n = years * 12;
+      if (principal <= 0 || n <= 0) {
+        return {
+          baseTotalInterest: 0,
+          newTotalInterest: 0,
+          interestSaved: 0,
+          totalFee: 0,
+          netSaved: 0,
+          totalPrepaid: 0,
+          monthsUsed: 0,
+          monthsSaved: 0
+        };
+      }
+
+      const r = rate / 100 / 12;
+      const pmt = calcMonthlyPayment(principal, rate, years);
+      const baseTotalInterest = Math.max(0, pmt * n - principal);
+
+      let balance = principal;
+      let month = 0;
+      let totalInterest = 0;
+      let totalPrepaid = 0;
+      let totalFee = 0;
+
+      while (balance > 0.01 && month < n) {
+        month += 1;
+        const interest = balance * r;
+        totalInterest += interest;
+        const principalPay = Math.min(balance, pmt - interest);
+        balance -= principalPay;
+
+        if (prepayAmount > 0 && month % 12 === 0 && balance > 0.01) {
+          const yearNum = month / 12;
+          const shouldPrepay = mode === 'annual' ? yearNum >= startYear : yearNum === startYear;
+          if (shouldPrepay) {
+            const extra = Math.min(balance, prepayAmount);
+            const fee = yearNum <= 3 ? extra * (feeRate / 100) : 0;
+            balance -= extra;
+            totalPrepaid += extra;
+            totalFee += fee;
+          }
+        }
+      }
+
+      const interestSaved = Math.max(0, baseTotalInterest - totalInterest);
+      return {
+        baseTotalInterest,
+        newTotalInterest: totalInterest,
+        interestSaved,
+        totalFee,
+        netSaved: interestSaved - totalFee,
+        totalPrepaid,
+        monthsUsed: month,
+        monthsSaved: Math.max(0, n - month)
+      };
+    }
+
+    function updatePrepaymentPanel(planLabel, principal, rate, years) {
+      const mode = document.getElementById('prepay-mode').value;
+      const amountRaw = Number(document.getElementById('prepay-amount').value);
+      const prepayAmount = Number.isFinite(amountRaw) && amountRaw > 0 ? amountRaw : 0;
+      const startYearEl = document.getElementById('prepay-start-year');
+      startYearEl.max = String(Math.max(1, years - 1));
+      const startYearRaw = Number(startYearEl.value);
+      const startYear = Math.min(
+        Math.max(1, years - 1),
+        Math.max(1, Number.isFinite(startYearRaw) ? Math.floor(startYearRaw) : 1)
+      );
+      const feeRateRaw = Number(document.getElementById('prepay-fee-rate').value);
+      const feeRate = Number.isFinite(feeRateRaw) && feeRateRaw >= 0 ? Math.min(5, feeRateRaw) : 0;
+
+      document.getElementById('prepay-year-label').textContent =
+        mode === 'annual' ? '시작 시점' : '상환 시점';
+      document.getElementById('prepay-subtitle').textContent =
+        `선택된 한도(${planLabel}) · 기간 단축형 기준`;
+
+      const res = simulatePrepayment(principal, rate, years, mode, prepayAmount, startYear, feeRate);
+
+      document.getElementById('prepay-saved-top').textContent = fmt(res.interestSaved);
+      document.getElementById('prepay-new-interest').textContent = fmt(res.newTotalInterest);
+      document.getElementById('prepay-interest-sub').textContent =
+        res.totalFee > 0
+          ? `수수료 차감 순절감 약 ${fmt(Math.max(0, res.netSaved))}`
+          : `기존 총 이자 약 ${fmt(res.baseTotalInterest)}`;
+
+      document.getElementById('prepay-saved-term').textContent =
+        res.monthsSaved > 0 ? `${formatTermMonths(res.monthsSaved)} 단축` : '단축 없음';
+      document.getElementById('prepay-term-sub').textContent =
+        `${years}년 → ${formatTermMonths(res.monthsUsed)}`;
+
+      document.getElementById('prepay-total-extra').textContent = fmt(res.totalPrepaid);
+      document.getElementById('prepay-fee-sub').textContent =
+        res.totalFee > 0
+          ? `예상 수수료 약 ${fmtDecimal(res.totalFee)} (3년 경과 면제)`
+          : '중도상환 수수료 없음';
+    }
+
+    function updateSelectedPanel(plans, rate, years, price) {
+      const active = plans[selectedPlan] || plans.final;
+      const monthly = calcMonthlyPayment(active.principal, rate, years);
+      const totalRepayment = monthly * years * 12;
+      const totalInterest = Math.max(0, totalRepayment - active.principal);
+
+      document.getElementById('selected-plan-name').textContent = active.label;
+      document.getElementById('selected-plan-meta').textContent =
+        `약정 금리 ${rate.toFixed(1)}% · ${years}년 원리금균등 기준`;
+      document.getElementById('selected-principal').textContent = fmt(active.principal);
+      document.getElementById('selected-interest').textContent = fmt(totalInterest);
+      document.getElementById('selected-total').textContent = fmt(totalRepayment);
+
+      updateClosingCosts(active.label, price, active.principal);
+      updatePrepaymentPanel(active.label, active.principal, rate, years);
+    }
+
+    function selectPlan(plan) {
+      selectedPlan = plan;
+      selectableCards.forEach(card => {
+        const isActive = card.dataset.plan === plan;
+        card.classList.toggle('selected', isActive);
+        card.setAttribute('aria-pressed', String(isActive));
+      });
+      update();
+    }
+
     function update() {
       const income = Number(document.getElementById('income').value);
       const existing = Number(document.getElementById('existing').value);
@@ -521,6 +1236,12 @@
       document.getElementById('sum-ltv').textContent = fmt(ltvLimit);
       document.getElementById('sub-ltv').textContent = '필요 자기자본 약 ' + fmt(requiredCash);
 
+      updateSelectedPanel({
+        final: { label: '최종 대출 가능 한도', principal: finalLimit },
+        periodic: { label: '5년 주기형 DSR 한도 (+0.45%p)', principal: periodicSelected },
+        variable: { label: '변동형 DSR 한도 (+1.50%p)', principal: variableSelected }
+      }, rate, years, price);
+
       chart.data.datasets[0].data = terms.map(y => calcLimit(income, existing, rate, 0.45, y));
       chart.data.datasets[1].data = terms.map(y => calcLimit(income, existing, rate, 0.90, y));
       chart.data.datasets[2].data = terms.map(y => calcLimit(income, existing, rate, 1.50, y));
@@ -528,8 +1249,40 @@
       chart.update();
     }
 
+    selectableCards.forEach(card => {
+      card.addEventListener('click', () => selectPlan(card.dataset.plan));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectPlan(card.dataset.plan);
+        }
+      });
+    });
+
     ['income', 'existing', 'price', 'ltv', 'rate', 'years'].forEach(id => {
       document.getElementById(id).addEventListener('input', update);
+    });
+
+    document.getElementById('opt-first-time').addEventListener('change', update);
+    document.getElementById('opt-other-cost').addEventListener('input', update);
+    document.getElementById('prepay-mode').addEventListener('change', update);
+    ['prepay-amount', 'prepay-start-year', 'prepay-fee-rate'].forEach(id => {
+      document.getElementById(id).addEventListener('input', update);
+    });
+
+    const chartAccordion = document.getElementById('chart-accordion');
+    const chartToggleBtn = document.getElementById('chart-toggle-btn');
+    const chartToggleLabel = document.getElementById('chart-toggle-label');
+    chartToggleBtn.addEventListener('click', () => {
+      const isOpen = chartAccordion.classList.toggle('open');
+      chartToggleBtn.setAttribute('aria-expanded', String(isOpen));
+      chartToggleLabel.textContent = isOpen ? '접기' : '펼치기';
+      if (isOpen) {
+        requestAnimationFrame(() => {
+          chart.resize();
+          chart.update();
+        });
+      }
     });
 
     // 테마 전환 및 시스템 다크모드 감지
