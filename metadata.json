@@ -1,0 +1,5 @@
+{
+  "name": "DSR & LTV 주담대 최종 한도 시뮬레이터",
+  "description": "연소득(DSR)과 매수 주택 가격(LTV) 중 더 적은 금액으로 최종 대출 한도를 계산합니다.",
+  "requestFramePermissions": []
+}
